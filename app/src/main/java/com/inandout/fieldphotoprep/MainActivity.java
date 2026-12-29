@@ -106,7 +106,7 @@ public final class MainActivity extends Activity {
     private View homeDriveStatusDot;
     private View homeCompanyClickTarget;
     private ProgressBar homeProgress;
-    private ImageButton driveOptionsButton;
+    private Button driveOptionsButton;
     private Button homeNextActionButton;
     private EditText homePropertySearch;
     private TextView homeArchiveReviewEntry;
