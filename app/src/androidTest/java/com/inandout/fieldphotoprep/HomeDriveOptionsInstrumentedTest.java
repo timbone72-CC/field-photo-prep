@@ -1,5 +1,6 @@
 package com.inandout.fieldphotoprep;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
@@ -10,6 +11,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
 
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
@@ -43,7 +45,11 @@ public final class HomeDriveOptionsInstrumentedTest {
         try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(intent)) {
             FirstRunAuthTestHelper.dismissRequiredGateIfPresent();
             scenario.onActivity(activity -> {
-                View overflow = activity.findViewById(R.id.home_drive_options_button);
+                Button overflow = activity.findViewById(R.id.home_drive_options_button);
+                assertEquals("Menu", overflow.getText().toString());
+                assertNotNull("Menu must have a visible start icon", overflow.getCompoundDrawablesRelative()[0]);
+                assertEquals(Math.round(48 * activity.getResources().getDisplayMetrics().density),
+                        overflow.getLayoutParams().height);
                 overflow.setVisibility(View.VISIBLE);
                 overflow.setEnabled(true);
                 assertTrue(overflow.performClick());
