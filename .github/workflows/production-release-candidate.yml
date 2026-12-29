@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       previous_production_version_code:
-        description: 'Highest production versionCode already installed or distributed (44 is the previous governed source ceiling)'
+        description: 'Highest production versionCode already installed or distributed (45 is the previous governed source ceiling)'
         required: true
-        default: '44'
+        default: '45'
 
 permissions:
   contents: read
@@ -66,8 +66,8 @@ jobs:
       - name: Verify production package, callback, client config, signer, and hash
         env:
           FPP_EXPECTED_PACKAGE: com.inandout.fieldphotoprep
-          FPP_EXPECTED_VERSION_CODE: '45'
-          FPP_EXPECTED_VERSION_NAME: 0.28.8
+          FPP_EXPECTED_VERSION_CODE: '46'
+          FPP_EXPECTED_VERSION_NAME: 0.28.9
           FPP_EXPECTED_AUTH_REDIRECT_SCHEME: com.inandout.fieldphotoprep
           FPP_EXPECTED_AUTH_REDIRECT_HOST: auth-callback
           FPP_EXPECTED_SUPABASE_URL: https://vtyiktvqhbgabawotkrj.supabase.co
@@ -82,7 +82,7 @@ jobs:
       - name: Upload private production candidate and evidence
         uses: actions/upload-artifact@v4
         with:
-          name: field-photo-prep-production-candidate-v45
+          name: field-photo-prep-production-candidate-v46
           path: |
             app/build/outputs/apk/release/app-release.apk
             release-evidence/release-evidence.txt
