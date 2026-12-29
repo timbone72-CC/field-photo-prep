@@ -976,9 +976,9 @@ private void buildLegacyWorkOrderUi() {
     dateButton.setOnClickListener(v -> chooseWorkOrderDate());
     useCreateButton.setOnClickListener(v -> useOrCreateWorkOrder());
     clearReuseButton.setOnClickListener(v -> chooseClearReuseDate());
-    photosButton.setOnClickListener(v -> openPhotoCapture());
+    photosButton.setOnClickListener(v -> openPhotoCapture(true));
     workNavHomeButton.setOnClickListener(v -> showAddressScreen(true));
-    workNavPhotosButton.setOnClickListener(v -> openPhotoCapture());
+    workNavPhotosButton.setOnClickListener(v -> openPhotoCapture(false));
 
     ViewCompat.setOnApplyWindowInsetsListener(legacyRoot, (view, insets) -> {
         var bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -2406,7 +2406,7 @@ private void buildLegacyWorkOrderUi() {
         });
     }
 
-    private void openPhotoCapture() {
+    private void openPhotoCapture(boolean openCamera) {
         if (selectedAddress == null || selectedWorkOrder == null) {
             showMessage("Select an exact work order before taking photos.");
             return;
@@ -2422,7 +2422,9 @@ private void buildLegacyWorkOrderUi() {
             return;
         }
 
-        startActivity(new Intent(this, PhotoCaptureActivity.class));
+        Intent intent = new Intent(this, PhotoCaptureActivity.class);
+        intent.putExtra(PhotoCaptureActivity.EXTRA_OPEN_CAMERA, openCamera);
+        startActivity(intent);
     }
 
     private boolean isStillOnAddress(String addressId) {
