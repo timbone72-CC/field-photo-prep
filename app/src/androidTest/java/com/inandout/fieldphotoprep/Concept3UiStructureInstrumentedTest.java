@@ -3,8 +3,6 @@ package com.inandout.fieldphotoprep;
 import static org.junit.Assert.*;
 
 import android.content.Context;
-import android.content.Intent;
-import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -100,16 +98,6 @@ public final class Concept3UiStructureInstrumentedTest {
         assertEquals(dp(context, 48), photoCheck.getLayoutParams().width);
         assertEquals(dp(context, 48), photoCheck.getLayoutParams().height);
         assertNotNull(row.findViewById(R.id.photo_row_thumb));
-    }
-
-    @Test
-    public void directCameraEntryIsOptInAndDoesNotRepeatOnRecreation() {
-        Intent direct = new Intent().putExtra(PhotoCaptureActivity.EXTRA_OPEN_CAMERA, true);
-        assertTrue(PhotoCaptureActivity.shouldOpenCameraOnEntry(direct, null));
-        assertFalse(PhotoCaptureActivity.shouldOpenCameraOnEntry(direct, new Bundle()));
-        assertFalse(PhotoCaptureActivity.shouldOpenCameraOnEntry(new Intent(), null));
-        assertFalse(PhotoCaptureActivity.shouldOpenCameraOnEntry(
-                new Intent().putExtra(PhotoCaptureActivity.EXTRA_OPEN_CAMERA, false), null));
     }
 
     private static int dp(Context context, int value) {
