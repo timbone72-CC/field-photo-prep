@@ -36,6 +36,7 @@ import java.util.List;
 import java.util.Locale;
 
 public final class PhotoCaptureActivity extends Activity {
+    static final String EXTRA_OPEN_CAMERA = "open_camera";
     private static final int REQUEST_CAPTURE_PHOTO = 2001;
     private static final String STATE_PENDING_CAPTURE_ID = "pending_capture_id";
     private static final String STATE_BATCH_SELECTION_IDS = "batch_selection_ids";
@@ -136,6 +137,13 @@ public final class PhotoCaptureActivity extends Activity {
             showPhotoStatus("A Drive upload, selected batch, or reconciliation check is already running. Wait for its queue result.");
             renderSelectedPhoto();
         }
+        if (shouldOpenCameraOnEntry(getIntent(), savedInstanceState)) {
+            beginCameraCapture();
+        }
+    }
+
+    static boolean shouldOpenCameraOnEntry(Intent intent, Bundle savedInstanceState) {
+        return savedInstanceState == null && intent.getBooleanExtra(EXTRA_OPEN_CAMERA, false);
     }
 
     @Override
